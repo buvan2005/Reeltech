@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReelTalk — Movie reviews, together</title>
+  <meta name="description" content="ReelTalk is a community movie review website. Rate films, write reviews, comment, like, follow reviewers, build a watchlist and vote in the weekly poll.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23e50914'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3ER%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" data-nav="discover" aria-label="ReelTalk home"><span class="brand-mark">R</span> Reel<span>Talk</span></a>
+    <nav class="nav" aria-label="Main">
+      <button data-nav="discover" class="nav-btn active">Discover</button>
+      <button data-nav="community" class="nav-btn">Community</button>
+      <button data-nav="watchlist" class="nav-btn">My watchlist</button>
+    </nav>
+    <div class="top-actions">
+      <button id="addMovieBtn" class="btn ghost">+ Add a movie</button>
+      <a class="btn ghost admin-link" href="/admin">Admin cabin</a>
+      <span id="authArea"></span>
+    </div>
+  </header>
+
+  <main>
+    <!-- DISCOVER -->
+    <section id="view-discover">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Movie reviews, together</p>
+          <h1>Watched something great?<br><span>Tell everyone.</span></h1>
+          <p class="lede">Rate films, write reviews, argue kindly in the comments, follow reviewers you trust and vote for the movie of the week.</p>
+          <form id="searchForm" class="search" role="search">
+            <input id="searchInput" type="search" placeholder="Search a movie, director or actor…" aria-label="Search movies">
+            <button class="btn primary" type="submit">Search</button>
+          </form>
+          <div id="stats" class="stats" aria-label="Community stats"></div>
+        </div>
+        <div id="heroCard" class="hero-card" aria-label="Featured movie"></div>
+      </div>
+
+      <div class="toolbar">
+        <div id="genreChips" class="chips" aria-label="Filter by genre"></div>
+        <label class="sort">Sort
+          <select id="sortSelect" aria-label="Sort movies">
+            <option value="popular">Most discussed</option>
+            <option value="rating">Highest rated</option>
+            <option value="newest">Newest</option>
+            <option value="title">Title A–Z</option>
+          </select>
+        </label>
+      </div>
+      <div id="movieGrid" class="grid" aria-live="polite"></div>
+      <p id="emptyState" class="empty" hidden>No movies match that yet. <button class="linklike" id="emptyAdd">Add it to ReelTalk</button> and start the conversation.</p>
+    </section>
+
+    <!-- MOVIE DETAIL -->
+    <section id="view-movie" hidden>
+      <button class="btn ghost" id="backBtn">← Back to movies</button>
+      <div id="movieDetail"></div>
+    </section>
+
+    <!-- COMMUNITY -->
+    <section id="view-community" hidden>
+      <div class="section-head">
+        <h2>Community</h2>
+        <p>Top reviewers, the latest takes, and this week’s big question.</p>
+      </div>
+      <div class="community-grid">
+        <div class="panel">
+          <h3>🏆 Top reviewers</h3>
+          <ol id="leaderboard" class="leaderboard"></ol>
+        </div>
+        <div class="panel">
+          <h3>🗳️ Weekly poll</h3>
+          <p id="pollQuestion" class="poll-q"></p>
+          <div id="pollOptions"></div>
+          <p id="pollMeta" class="muted small"></p>
+        </div>
+      </div>
+      <h3 class="subhead">Latest reviews</h3>
+      <div id="recentReviews" class="recent"></div>
+    </section>
+
+    <!-- WATCHLIST -->
+    <section id="view-watchlist" hidden>
+      <div class="section-head">
+        <h2>My watchlist</h2>
+        <p>Films you saved for later. Tap a card to read what people are saying.</p>
+      </div>
+      <div id="watchlistGrid" class="grid"></div>
+      <p id="watchlistEmpty" class="empty" hidden>Nothing saved yet — tap “＋ Watchlist” on any movie.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>ReelTalk</strong> — built with Buvan. Reviews belong to their authors; be kind, mark spoilers, and keep the debate about the film.</p>
+  </footer>
+
+  <!-- AUTH MODAL -->
+  <div id="authModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-card">
+      <button class="close" data-close aria-label="Close">×</button>
+      <h2 id="authTitle">Join ReelTalk</h2>
+      <p class="muted">One account lets you review, comment, like, follow and vote.</p>
+      <div class="tabs">
+        <button id="tabRegister" class="tab active" type="button">Create account</button>
+        <button id="tabLogin" class="tab" type="button">Sign in</button>
+      </div>
+      <form id="authForm">
+        <label id="displayNameRow">Display name
+          <input id="authDisplayName" autocomplete="name" maxlength="40" placeholder="e.g. Buvan">
+        </label>
+        <label>Username
+          <input id="authUsername" required autocomplete="username" maxlength="24" placeholder="letters, numbers, dots">
+        </label>
+        <label>Password
+          <input id="authPassword" type="password" required autocomplete="current-password" minlength="8" placeholder="At least 8 characters">
+        </label>
+        <p id="authError" class="error" role="alert"></p>
+        <button class="btn primary wide" type="submit" id="authSubmit">Create my account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADD MOVIE MODAL -->
+  <div id="movieModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="movieModalTitle">
+    <div class="modal-card">
+      <button class="close" data-close aria-label="Close">×</button>
+      <h2 id="movieModalTitle">Add a movie</h2>
+      <p class="muted">Add a film the community should be talking about.</p>
+      <form id="movieForm">
+        <label>Title <input id="mTitle" required maxlength="90" placeholder="Movie title"></label>
+        <div class="row">
+          <label>Year <input id="mYear" required type="number" min="1888" max="2100" placeholder="2026"></label>
+          <label>Genre
+            <select id="mGenre"></select>
+          </label>
+          <label>Runtime (min) <input id="mRuntime" type="number" min="1" max="600" placeholder="120"></label>
+        </div>
+        <label>Director <input id="mDirector" maxlength="80" placeholder="Director name"></label>
+        <label>Main cast <input id="mCast" maxlength="160" placeholder="Actor, Actor, Actor"></label>
+        <label>Synopsis <textarea id="mSynopsis" rows="3" maxlength="600" placeholder="A sentence or two, no spoilers…"></textarea></label>
+        <p id="movieError" class="error" role="alert"></p>
+        <button class="btn primary wide" type="submit">Add to ReelTalk</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>

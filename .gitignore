@@ -1,0 +1,8 @@
+node_modules/
+data/db.json
+data/*.tmp-*
+.env
+.env.*
+.DS_Store
+*.log
+*.muse-github-snapshot-sync.json

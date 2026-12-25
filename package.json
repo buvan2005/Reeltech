@@ -1,0 +1,16 @@
+{
+  "description": "ReelTalk \u2014 public movie review website: 41 films, reviews, comments, reactions, watchlist, weekly poll, and a separate password-protected admin cabin at /admin. Zero-dependency Node; Supabase Postgres on Vercel, local JSON in dev.",
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "name": "reeltalk-movie-reviews",
+  "private": true,
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "type": "commonjs",
+  "version": "1.0.0"
+}
